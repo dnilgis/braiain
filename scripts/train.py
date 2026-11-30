@@ -132,7 +132,7 @@ def notify_held(items):
             else:
                 subj = "brAIAIn: " + it["what"] + " dropped (" + it["code"] + ")"
                 head = ["The sentence was published, but its " + it["what"] + " did not pass the screen and was left off.",
-                        "Consider a partial refund" + (" of the $22.50 naming premium" if it["what"] == "codename" else "") + " in Stripe:"]
+                        "Consider a partial refund" + (" of the $5.50 naming premium" if it["what"] == "codename" else "") + " in Stripe:"]
             lines = head + ["  https://dashboard.stripe.com/payments/" + it["pi"] if it.get("pi") else "  (find it in Stripe by the code above)", "",
                             "Sentence: " + it["sentence"], "Credit: " + (it["credit"] or "Anonymous"), "Codename: " + (it["codename"] or "-"),
                             "Tier: " + it["tier"], "Code: " + it["code"]]
@@ -194,6 +194,24 @@ def config_links():
     except OSError:
         return []
     return [u.strip().rstrip("/") for u in re.findall(r'paymentLink\w*:\s*"([^"]+)"', text) if u.strip()]
+
+
+def config_link_tiers():
+    """{url: tier} from the key names in assets/config.js: a key with "Naming" in it is the naming
+    tier, "Certificate" the certificate tier, any other paymentLink key one sentence."""
+    try:
+        text = open(os.path.join(ROOT, "assets", "config.js"), encoding="utf-8").read()
+    except OSError:
+        return {}
+    out = {}
+    for k, u in re.findall(r'(paymentLink\w*):\s*"([^"]+)"', text):
+        u = u.strip().rstrip("/")
+        if u:
+            out[u] = "naming" if "Naming" in k else "certificate" if "Certificate" in k else "sentence"
+    return out
+
+
+LINK_TIER = {}  # plink_ id -> tier, filled once the config links are resolved
 
 
 def resolve_links(key, urls):
@@ -268,10 +286,13 @@ def refunded(sess):
 
 
 def tier(sess):
-    # Before discounts, so a redeemed gift ($0.00 with its code) keeps the tier the giver paid for.
+    # The Payment Link a checkout came through decides the tier, so prices can change freely.
+    t = LINK_TIER.get(sess.get("payment_link") or "")
+    if t:
+        return t
+    # Fallback (mock runs, or a link not in config.js): the amount. Before discounts, so a redeemed gift ($0.00 with its code) keeps the tier the giver paid for.
     cents = sess.get("amount_subtotal") or sess.get("amount_total") or 0
-    # Thresholds sit at the lowest price each tier has ever had ($24.99 Whale, $9.99 Shark), so old
-    # and new links both land in the right tier: $50 and $24.99 are naming, $15 and $9.99 certificate.
+    # These thresholds only fit the $24.99/$9.99 and older prices; current prices are read by link above.
     if cents >= 2499:
         return "naming"
     if cents >= 999:
@@ -761,7 +782,7 @@ def run_benchmarks(model, version):
 
 # ---------------------------------------------------------------- notes
 
-STYLE = """You write deadpan satire for BRAIAIN Laboratories, a fictional AI lab whose language model is trained only on single sentences that strangers pay $2.49 to submit. Tone: The Onion writing an AI lab's official announcements. Corporate, proud, confident, and completely sincere about something useless. Short sentences. Dry. Never wink at the reader. Never use exclamation marks or emoji.
+STYLE = """You write deadpan satire for BRAIAIN Laboratories, a fictional AI lab whose language model is trained only on single sentences that strangers pay $1.49 to submit. Tone: The Onion writing an AI lab's official announcements. Corporate, proud, confident, and completely sincere about something useless. Short sentences. Dry. Never wink at the reader. Never use exclamation marks or emoji.
 
 Hard rules:
 - Never name real people, real companies, real AI labs, real products, or real places.
@@ -985,7 +1006,7 @@ def notes_template(v, sentence, m, prev_m=None, prev_head=None, used=(), lab=Fal
     if lab:
         incidents = nocust(incidents)
     it, ib = pick(incidents)
-    closings = ["Future work will require another $2.49.", "Further research is funded one sentence at a time.",
+    closings = ["Future work will require another $1.49.", "Further research is funded one sentence at a time.",
                 "We thank the customer, who is also the dataset.", "We leave the remaining questions to the next customer.",
                 "Results may change with the next payment.", "No further comment was available from the model."]
     titles = [f"Scaling Laws for One More Sentence: Evidence from brAIAIn-{v}",
@@ -1075,6 +1096,9 @@ def main():
                     print("Payment link in config.js not found in this Stripe account (test vs live mode?): " + u, file=sys.stderr)
                 if missing:
                     sys.exit(1)
+                tiers_by_url = config_link_tiers()
+                for u, pl in zip(urls, links):
+                    LINK_TIER[pl] = tiers_by_url.get(u, "sentence")
         if not links or not all(x.startswith("plink_") for x in links):
             print("No Payment Links to read. Put the buy.stripe.com links in assets/config.js (or list the plink_ ids in STRIPE_PAYMENT_LINK). Refusing to read every checkout on the account.", file=sys.stderr)
             sys.exit(1)
