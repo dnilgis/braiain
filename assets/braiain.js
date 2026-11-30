@@ -211,7 +211,7 @@
 function applyMode(cfg) {
   var isLive = window.BRAIAIN.live(cfg);
   var links = { "": cfg.paymentLink, certificate: cfg.paymentLinkCertificate, naming: cfg.paymentLinkNaming };
-  var prices = { "": cfg.price || "$2.49", certificate: cfg.priceCertificate || "$9.99", naming: cfg.priceNaming || "$24.99" };
+  var prices = { "": cfg.price || "$1.49", certificate: cfg.priceCertificate || "$3.99", naming: cfg.priceNaming || "$6.99" };
   document.documentElement.classList.toggle("teaser", !isLive);
   document.documentElement.classList.toggle("is-live", isLive);
   document.querySelectorAll("[data-buy]").forEach(function (a) {
@@ -239,7 +239,7 @@ function countdowns(cfg) {
     var z = function (t) { return new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
     var cal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("brAIAIn opens for training") +
       "&dates=" + z(target) + "/" + z(target + 3600000) +
-      "&details=" + encodeURIComponent("$2.49 buys one sentence in the next version of brAIAIn. https://www.braiain.com/feed.html");
+      "&details=" + encodeURIComponent("$1.49 buys one sentence in the next version of brAIAIn. https://www.braiain.com/feed.html");
     document.querySelectorAll("[data-cal]").forEach(function (el) { el.href = cal; });
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -446,7 +446,7 @@ function answerActions(el, o) {
     if (!a) return;
     if (a.hasAttribute("data-buy")) {
       var tier = a.getAttribute("data-buy") || "sentence", href = a.getAttribute("href") || "";
-      if (/buy\.stripe\.com/.test(href)) track("begin_checkout", { tier: tier, value: { sentence: 2.49, certificate: 9.99, naming: 24.99 }[tier] || 2.49, currency: "USD" });
+      if (/buy\.stripe\.com/.test(href)) track("begin_checkout", { tier: tier, value: { sentence: 1.49, certificate: 3.99, naming: 6.99 }[tier] || 1.49, currency: "USD" });
     } else if (a.id === "peel") track("peel_layer");
     else if (a.id === "card-dl") track("release_card_download");
     else if (/huggingface\.co|x\.com\//.test(a.getAttribute("href") || "")) track("outbound_social", { to: (a.getAttribute("href") || "").split("/")[2] });
@@ -482,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (giftSeason && !/\/(gifts|redeem)\.html$/.test(location.pathname)) {
     var gkey = "braiain-announce-gifts-" + now.getFullYear();
     try { if (localStorage.getItem(gkey)) return; } catch (e) {}
-    var cfg0 = window.BRAIAIN_CONFIG || {}, gp = cfg0.price || "$2.49";
+    var cfg0 = window.BRAIAIN_CONFIG || {}, gp = cfg0.price || "$1.49";
     var gb = document.createElement("div"); gb.className = "announce"; gb.setAttribute("role", "region"); gb.setAttribute("aria-label", "Announcement");
     gb.innerHTML = '<a href="/gifts.html?ref=bar">Gift tickets from ' + esc(gp) + '. Nothing ships, so it still works on December 24 →</a><button type="button" aria-label="Dismiss">×</button>';
     gb.querySelector("button").addEventListener("click", function () { gb.remove(); try { localStorage.setItem(gkey, "1"); } catch (e) {} });
@@ -563,7 +563,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["2026-11-01", "2026-11-26", "Early Black Friday", "Black Friday prices are available now, weeks early. They are the same as the regular prices. Lock them in before they stay exactly the same."],
     ["2026-11-27", "2026-11-29", "Black Friday", "Every sentence is 0% off. This is our biggest sale of the year, by percentage."],
     ["2026-11-30", "2026-11-30", "Cyber Monday", "An additional 0% off, on top of the Black Friday discount. The discounts stack."],
-    ["2026-12-01", "2026-12-25", "Holiday Sale", "Prices slashed from $2.49 to $2.49. Most orders ship within minutes, so it usually arrives by Christmas even if you order on Christmas."],
+    ["2026-12-01", "2026-12-25", "Holiday Sale", "Prices slashed from $2.49 to $1.49. This one is real. Most orders ship within minutes, so it usually arrives by Christmas even if you order on Christmas."],
     ["2026-12-26", "2026-12-31", "Year-End Clearance", "Every remaining sentence must go. We have an unlimited number of sentences."]
   ];
   function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }

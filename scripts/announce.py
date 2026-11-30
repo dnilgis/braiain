@@ -275,7 +275,7 @@ def milestones(versions, state):
     return changed
 
 
-TIER_NAMES = {"sentence": "Minnow ($2.49)", "certificate": "Shark ($9.99)", "naming": "Whale ($24.99)"}
+TIER_NAMES = {"sentence": "Minnow ($1.49)", "certificate": "Shark ($3.99)", "naming": "Whale ($6.99)"}
 
 
 def owner_release_emails(versions, state):
@@ -451,7 +451,7 @@ A language model trained on %(sent)d sentences.
 
 Talk to it: [brAIAIn on Spaces](https://huggingface.co/spaces/braiain-lab/brAIAIn) · Train it: [braiain.com](https://www.braiain.com)
 
-brAIAIn is a word trigram model from [BRAIAIN Laboratories](https://www.braiain.com), a parody AI lab. It is real. It is very small. Anyone can pay $2.49 to add one sentence to its training data, and every sentence trains a new version. %(which)s
+brAIAIn is a word trigram model from [BRAIAIN Laboratories](https://www.braiain.com), a parody AI lab. It is real. It is very small. Anyone can pay $1.49 to add one sentence to its training data, and every sentence trains a new version. %(which)s
 
 ## Model details
 

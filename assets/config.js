@@ -5,11 +5,11 @@ window.BRAIAIN_CONFIG = {
   operator: "BRAIAIN, a sole proprietorship",
   // Stripe Payment Links, one per tier. Leave "" for a tier you do not offer.
   // Buying stays closed until opensAt, even if these are filled in early.
-  paymentLink: "https://buy.stripe.com/3cI3cvcSY5IA95N5gu7N607",             // $2.49: one sentence
+  paymentLink: "https://buy.stripe.com/3cI3cvcSY5IA95N5gu7N607",             // $1.49: one sentence
   // The old $5 sentence link, still read so a buyer holding the old URL is never missed. Not shown on the site.
   paymentLinkSentence5: "https://buy.stripe.com/28E6oHaKQdb2eq7eR47N600",
-  paymentLinkCertificate: "https://buy.stripe.com/7sY3cv5qw1sk81JfV87N609",  // $9.99: one sentence plus a printable certificate
-  paymentLinkNaming: "https://buy.stripe.com/dRm8wPdX2fja5TB9wK7N608",       // $24.99: one sentence plus the version's codename
+  paymentLinkCertificate: "https://buy.stripe.com/7sY3cv5qw1sk81JfV87N609",  // $3.99: one sentence plus a printable certificate
+  paymentLinkNaming: "https://buy.stripe.com/dRm8wPdX2fja5TB9wK7N608",       // $6.99: one sentence plus the version's codename
   // The same three tiers with no boxes at checkout: the redeem and teach pages put the sentence in
   // the link itself (client_reference_id), so the buyer only confirms. Same products and prices.
   paymentLinkWrite: "https://buy.stripe.com/bJe9AT06cgne2Hp6ky7N60d",
@@ -23,16 +23,16 @@ window.BRAIAIN_CONFIG = {
   sponsorLink: "https://buy.stripe.com/8x200jf166MEdm36ky7N603",
   // Gifts the recipient redeems (scripts/gift.py): one Payment Link per tier, same prices, with
   // optional custom fields "Recipient's name" and "Your name". Leave "" until they exist.
-  giftLink: "https://buy.stripe.com/dRm5kD5qw4Ew1Dl7oC7N60a",             // $2.49 gift: they choose one sentence
-  giftLinkCertificate: "https://buy.stripe.com/6oUcN5dX24Ew2HpeR47N60c",  // $9.99 gift: sentence plus certificate
-  giftLinkNaming: "https://buy.stripe.com/aFaaEX6uAc6YbdVgZc7N60b",       // $24.99 gift: sentence plus codename
+  giftLink: "https://buy.stripe.com/dRm5kD5qw4Ew1Dl7oC7N60a",             // $1.49 gift: they choose one sentence
+  giftLinkCertificate: "https://buy.stripe.com/6oUcN5dX24Ew2HpeR47N60c",  // $3.99 gift: sentence plus certificate
+  giftLinkNaming: "https://buy.stripe.com/aFaaEX6uAc6YbdVgZc7N60b",       // $6.99 gift: sentence plus codename
   // Old gift links ($5, $15, $50), still read by scripts/gift.py. Not shown on the site.
   giftLink5: "https://buy.stripe.com/28E5kD1ag6MEdm3bES7N604",
   giftLinkCertificate15: "https://buy.stripe.com/28EfZh8CIb2U6XF8sG7N605",
   giftLinkNaming50: "https://buy.stripe.com/9B68wP6uAfjachZgZc7N606",
-  price: "$2.49",
-  priceCertificate: "$9.99",
-  priceNaming: "$24.99",
+  price: "$1.49",
+  priceCertificate: "$3.99",
+  priceNaming: "$6.99",
   // When paid training opens. The countdown runs to this moment for every visitor.
   // 2026-11-01 02:00 UTC is Saturday, October 31 (Halloween), 9:00 pm Central.
   opensAt: "2026-10-31T00:00:00Z",

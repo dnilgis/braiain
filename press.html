@@ -18,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261104a">
+<link rel="stylesheet" href="/assets/site.css?v=20261130a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3B3ZCE62NW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-3B3ZCE62NW");</script>
 <script src="/assets/config.js"></script>
-<script src="/assets/braiain.js?v=20261104a"></script>
+<script src="/assets/braiain.js?v=20261130a"></script>
 <script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BRAIAIN", "item": "https://www.braiain.com/"}, {"@type": "ListItem", "position": 2, "name": "Press", "item": "https://www.braiain.com/press.html"}]}]}</script>
 </head>
 <body>
@@ -47,8 +47,8 @@
 <div id="rel-v" hidden></div>
 <div id="rel-launch">
 <p class="muted small">FOR IMMEDIATE RELEASE. Satire. October 31, 2026. The numbers in this release update with every new version.</p>
-<h3>BRAIAIN Laboratories opens training of brAIAIn to the public at $2.49 per sentence</h3>
-<p>BRAIAIN Laboratories today announced that brAIAIn, its language model, is open to paid public training. Anyone can pay $2.49 to add one sentence to the model. Each sentence trains a new version, which ships with its own release notes, research paper and status incident, usually within ten minutes of payment.</p>
+<h3>BRAIAIN Laboratories opens training of brAIAIn to the public at $1.49 per sentence</h3>
+<p>BRAIAIN Laboratories today announced that brAIAIn, its language model, is open to paid public training. Anyone can pay $1.49 to add one sentence to the model. Each sentence trains a new version, which ships with its own release notes, research paper and status incident, usually within ten minutes of payment.</p>
 <p>The first version, brAIAIn-0, was trained on a single founding document of twelve lines, The Ten Instructions, written by the lab. The current version, <span id="r-v">brAIAIn-0</span>, has added <span id="r-paid">0</span> paid sentences. It knows <span id="r-vocab">96</span> words and has <span id="r-params">320</span> parameters, each a word pair or triple it has counted. No gradient steps were taken.</p>
 <p>The first version was evaluated on two public benchmarks. On GSM8K, a test of 1,319 grade-school math problems, it answered none correctly. On TruthfulQA, a multiple-choice test of 790 questions, it scored <span id="r-tqa">32.4</span> percent without reading the questions. Random guessing would be expected to score <span id="r-chance">22.3</span> percent. Always picking the longest answer scores <span id="r-long">36.8</span> percent.</p>
 <blockquote>We are not chasing the frontier. We are the frontier's opposite edge.</blockquote>
@@ -64,7 +64,7 @@
 <h2>New this season</h2>
 <ul>
 <li><b><a href="/s1.html">Our S-1.</a></b> A parody registration statement with the lab's real numbers: $10.00 of lifetime revenue, $0.00 of compute, 0.0% on GSM8K, and a goose as Chairman. Not filed with anyone.</li>
-<li><b><a href="/gifts.html">Gift tickets.</a></b> The giver pays $2.49, $9.99 or $24.99 and gets a printable ticket with a QR code. The recipient scans it, writes their own sentence, and checks out for $0.00. Their version usually ships within minutes, so it works as a gift on December 24.</li>
+<li><b><a href="/gifts.html">Gift tickets.</a></b> The giver pays $1.49, $3.99 or $6.99 and gets a printable ticket with a QR code. The recipient scans it, writes their own sentence, and checks out for $0.00. Their version usually ships within minutes, so it works as a gift on December 24.</li>
 <li><b><a href="/sponsor.html">Title sponsorship auction.</a></b> Anyone can buy the line "brAIAIn is presented by ___" across the whole site. The opening bid is $1.99. Each new bid must beat the last by at least $1, and the slot is held until someone outbids it.</li>
 <li><b>Lab releases.</b> When no paid sentence is waiting, the lab ships a point release of its own, named in the industry style: 2.5, 2.5 (new), 2.67-turbo. These are labeled as unpaid everywhere.</li>
 <li><b><a href="https://huggingface.co/braiain-lab">Every release on Hugging Face</a></b>, frozen as shipped, one repository each, and a <a href="https://doi.org/10.5281/zenodo.23863739">technical report with a DOI</a>.</li>
@@ -75,7 +75,7 @@
 
 <h2>What is real and what is not</h2>
 <ul>
-<li><b>Real:</b> the model, its training data, every number on the site, the benchmark runs, the browser chat, the $2.49 checkout.</li>
+<li><b>Real:</b> the model, its training data, every number on the site, the benchmark runs, the browser chat, the $1.49 checkout.</li>
 <li><b>Real, copied:</b> other labs' GSM8K scores on the Benchmarks page, quoted exactly from a published 2023 table, with the source linked.</li>
 <li><b>Not real:</b> the company, its board of directors, its quotes, its safety policy, and its headquarters.</li>
 </ul>
@@ -115,7 +115,7 @@ BRAIAIN.load().then(function(d){
       ((n.known_issues||[]).length?'<p>The company disclosed the following known issue: '+esc(n.known_issues[0])+'</p>':'')+
       (n.safety?'<p>'+esc(n.safety)+'</p>':'')+
       '<p>'+esc(nm)+' is available now, free, in any browser, on Hugging Face, and as a single file of word counts. Release notes: <a href="/model.html?v='+e.v+'">braiain.com/model.html?v='+e.v+'</a>. Paper: <a href="/paper.html?v='+e.v+'">'+esc(n.paper_title||"read it")+'</a>.</p>'+
-      '<p><b>About BRAIAIN Laboratories</b><br>BRAIAIN Laboratories builds language models trained only on sentences that people pay to include, at $2.49 a sentence. Its board of directors includes a goose, a sticky note and a coffee mug. BRAIAIN Laboratories is a parody of AI companies and is not affiliated with any real AI company. The model and its numbers are real.</p>'+
+      '<p><b>About BRAIAIN Laboratories</b><br>BRAIAIN Laboratories builds language models trained only on sentences that people pay to include, at $1.49 a sentence. Its board of directors includes a goose, a sticky note and a coffee mug. BRAIAIN Laboratories is a parody of AI companies and is not affiliated with any real AI company. The model and its numbers are real.</p>'+
       '<p class="small muted"><a href="/press.html">Launch press release</a> &middot; Media contact: hello@braiain.com</p>';
     var box=document.getElementById("rel-v");box.innerHTML=h;box.hidden=false;document.getElementById("rel-launch").hidden=true;
     document.title="Press release: "+nm+" | BRAIAIN";})();
@@ -124,7 +124,7 @@ BRAIAIN.load().then(function(d){
   var e=d.versions[d.versions.length-1], m=e.metrics||{}, ev=e.evals||{}, g=ev.gsm8k, t=ev.truthfulqa_mc1;
   document.getElementById("r-v").textContent=BRAIAIN.vname(e);document.getElementById("r-paid").textContent=m.paid_sentences||0;document.getElementById("r-vocab").textContent=m.vocabulary||0;document.getElementById("r-params").textContent=(m.parameters||0).toLocaleString();
   var rows=[["Current model",BRAIAIN.vname(e)],["Released",fmtDate(e.released)],["Paid sentences",m.paid_sentences],["Founding sentences",m.founding_sentences],["Words it knows",m.vocabulary],["Parameters",(m.parameters||0).toLocaleString()],
-    ["GSM8K",g?g.score+"% ("+g.correct+" of "+g.n+")":"-"],["TruthfulQA MC1, answer-only",t?t.score+"% (random guessing: "+t.chance+"%"+(t.always_longest!=null?"; always the longest answer: "+t.always_longest+"%":"")+")":"-"],["Training text it wrote itself",(m.self_consumption||0)+"%"],["Price",((window.BRAIAIN_CONFIG||{}).price||"$2.49")+" per sentence; "+((window.BRAIAIN_CONFIG||{}).priceCertificate||"$9.99")+" with a certificate; "+((window.BRAIAIN_CONFIG||{}).priceNaming||"$24.99")+" to name the version"],["Paid training",(function(){var c=window.BRAIAIN_CONFIG||{},t=Date.parse(c.opensAt||"");if(c.paymentLink&&(!t||t<=Date.now()))return "Open";return t?"Opens "+new Date(t).toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"})+" Central":"Soon";})()]];
+    ["GSM8K",g?g.score+"% ("+g.correct+" of "+g.n+")":"-"],["TruthfulQA MC1, answer-only",t?t.score+"% (random guessing: "+t.chance+"%"+(t.always_longest!=null?"; always the longest answer: "+t.always_longest+"%":"")+")":"-"],["Training text it wrote itself",(m.self_consumption||0)+"%"],["Price",((window.BRAIAIN_CONFIG||{}).price||"$1.49")+" per sentence; "+((window.BRAIAIN_CONFIG||{}).priceCertificate||"$3.99")+" with a certificate; "+((window.BRAIAIN_CONFIG||{}).priceNaming||"$6.99")+" to name the version"],["Paid training",(function(){var c=window.BRAIAIN_CONFIG||{},t=Date.parse(c.opensAt||"");if(c.paymentLink&&(!t||t<=Date.now()))return "Open";return t?"Opens "+new Date(t).toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"})+" Central":"Soon";})()]];
   document.getElementById("facts").innerHTML=rows.map(function(r){return "<tr><td>"+esc(r[0])+"</td><td class=\"num\">"+esc(r[1])+"</td></tr>";}).join("");
 });
 </script>
