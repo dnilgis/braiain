@@ -18,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261130a">
+<link rel="stylesheet" href="/assets/site.css?v=20261214a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3B3ZCE62NW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-3B3ZCE62NW");</script>
 <script src="/assets/config.js"></script>
-<script src="/assets/braiain.js?v=20261130a"></script>
+<script src="/assets/braiain.js?v=20261214a"></script>
 <script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BRAIAIN", "item": "https://www.braiain.com/"}, {"@type": "ListItem", "position": 2, "name": "Press", "item": "https://www.braiain.com/press.html"}]}]}</script>
 </head>
 <body>
@@ -66,6 +66,7 @@
 <li><b><a href="/s1.html">Our S-1.</a></b> A parody registration statement with the lab's real numbers: $10.00 of lifetime revenue, $0.00 of compute, 0.0% on GSM8K, and a goose as Chairman. Not filed with anyone.</li>
 <li><b><a href="/gifts.html">Gift tickets.</a></b> The giver pays $1.49, $3.99 or $6.99 and gets a printable ticket with a QR code. The recipient scans it, writes their own sentence, and checks out for $0.00. Their version usually ships within minutes, so it works as a gift on December 24.</li>
 <li><b><a href="/sponsor.html">Title sponsorship auction.</a></b> Anyone can buy the line "brAIAIn is presented by ___" across the whole site. The opening bid is $1.99. Each new bid must beat the last by at least $1, and the slot is held until someone outbids it.</li>
+<li><b>A real price cut.</b> On November 30 the lab cut the price of a sentence from $2.49 to $1.49, certificates from $9.99 to $3.99, and naming rights from $24.99 to $6.99. Paid sentences since the cut: <span id="r-since">0</span>. The lab describes this as price discovery.</li>
 <li><b>Lab releases.</b> When no paid sentence is waiting, the lab ships a point release of its own, named in the industry style: 2.5, 2.5 (new), 2.67-turbo. These are labeled as unpaid everywhere.</li>
 <li><b><a href="https://huggingface.co/braiain-lab">Every release on Hugging Face</a></b>, frozen as shipped, one repository each, and a <a href="https://doi.org/10.5281/zenodo.23863739">technical report with a DOI</a>.</li>
 </ul>
@@ -121,6 +122,7 @@ BRAIAIN.load().then(function(d){
     document.title="Press release: "+nm+" | BRAIAIN";})();
   var z=(d.versions[0].evals||{}).truthfulqa_mc1;
   if(z){document.getElementById("r-tqa").textContent=z.score;document.getElementById("r-chance").textContent=z.chance;if(z.always_longest!=null)document.getElementById("r-long").textContent=z.always_longest;}
+  (function(){var n=d.versions.filter(function(x){return x.cents>0&&!x.test&&x.tier!=="lab"&&(x.paid_at||x.released||"")>="2026-11-30";}).length;document.getElementById("r-since").textContent=n;})();
   var e=d.versions[d.versions.length-1], m=e.metrics||{}, ev=e.evals||{}, g=ev.gsm8k, t=ev.truthfulqa_mc1;
   document.getElementById("r-v").textContent=BRAIAIN.vname(e);document.getElementById("r-paid").textContent=m.paid_sentences||0;document.getElementById("r-vocab").textContent=m.vocabulary||0;document.getElementById("r-params").textContent=(m.parameters||0).toLocaleString();
   var rows=[["Current model",BRAIAIN.vname(e)],["Released",fmtDate(e.released)],["Paid sentences",m.paid_sentences],["Founding sentences",m.founding_sentences],["Words it knows",m.vocabulary],["Parameters",(m.parameters||0).toLocaleString()],
