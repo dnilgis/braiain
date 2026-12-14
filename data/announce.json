@@ -1,9 +1,9 @@
 {
- "posted_x": 7,
- "posted_bluesky": 7,
- "hf_space": "f15222c4a0721827",
- "hf_model": "7ee9b6cb5efc313a",
- "owner_notified": 7,
+ "posted_x": 8,
+ "posted_bluesky": 8,
+ "hf_space": "7d0e9b05cbae1f92",
+ "hf_model": "12149e5c9313235d",
+ "owner_notified": 8,
  "hf_releases": {
   "1": "braiain-lab/brAIAIn-1",
   "2": "braiain-lab/brAIAIn-2",
@@ -11,10 +11,13 @@
   "4": "braiain-lab/brAIAIn-2.5",
   "5": "braiain-lab/brAIAIn-2.5-new",
   "6": "braiain-lab/brAIAIn-2.67-turbo",
-  "7": "braiain-lab/brAIAIn-3"
+  "7": "braiain-lab/brAIAIn-3",
+  "8": "braiain-lab/brAIAIn-3.1"
  },
  "hf_collection": "braiain-lab/braiain-6ae774d2e842f7a10117d5f3",
  "posted_daily": "2026-12-14",
- "milestones": [],
+ "milestones": [
+  "params500"
+ ],
  "milestones_started": 6
 }
