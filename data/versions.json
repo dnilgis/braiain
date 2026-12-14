@@ -662,5 +662,88 @@
   "cents": 249,
   "gift": true,
   "test": true
+ },
+ {
+  "v": 8,
+  "released": "2026-12-14T17:25:23Z",
+  "paid_at": "2026-12-14T17:25:23Z",
+  "corpus_id": "s00008",
+  "notes": {
+   "headline": "Introducing brAIAIn-3.1. It knows one more thing.",
+   "tagline": "An internal release. Nobody paid for this.",
+   "new": [
+    "Internal release. Trained on one sentence the lab wrote itself. Nobody paid for it.",
+    "Can now say \"Nobody\" with more confidence.",
+    "46.0% of its answers are a training sentence, word for word. The rest are new combinations."
+   ],
+   "known_issues": [
+    "Is available to the public, who did not ask.",
+    "Cannot tell a question from a statement. Has not been asked to."
+   ],
+   "regressions": [
+    "Slightly more confident. Not more correct."
+   ],
+   "safety": "Gerald Honk reviewed the release in the time it took to train it.",
+   "paper_title": "brAIAIn-3.1: A Technical Report Nobody Requested",
+   "abstract": "We present brAIAIn-3.1, a language model trained on 2 paid sentences, 5 unpaid lab releases, 12 founding instructions, and 184 words it wrote about itself. The model now knows 145 distinct words, up from 135. We observe that 38.2% of its training text came from earlier versions of itself, and we consider this efficient. Limitations include the model, the data, and the method. This release was self-funded, at a cost of nothing.",
+   "findings": [
+    "Parameters: 506.",
+    "No emergent capabilities were observed. Monitoring continues.",
+    "More data made the model more like its data."
+   ],
+   "incident_title": "Training data ingested",
+   "incident_body": "A new sentence entered the model. The model is processing it. The model is done.",
+   "severity": "minor"
+  },
+  "notes_by": "template",
+  "sentence": "Nobody bought a sentence in December, so the lab wrote this one for free.",
+  "by": "BRAIAIN Laboratories",
+  "tier": "lab",
+  "codename": null,
+  "removed": false,
+  "name": "brAIAIn-3.1",
+  "metrics": {
+   "sentences": 20,
+   "human_words": 256,
+   "self_words": 184,
+   "training_tokens": 482,
+   "self_consumption": 38.2,
+   "vocabulary": 145,
+   "parameters": 506,
+   "avg_answer_words": 13.2,
+   "verbatim_rate": 46.0,
+   "originality": 54.0,
+   "empty_answers": 0,
+   "greeting_rate": 0.0,
+   "sample": "IX. Thou shalt not take the name of thy benchmark in vain, unless thou scored well on it.",
+   "founding_sentences": 12,
+   "lab_sentences": 5,
+   "test_sentences": 1,
+   "paid_sentences": 2
+  },
+  "evals": {
+   "version": 2,
+   "gsm8k": {
+    "score": 0.0,
+    "correct": 0,
+    "n": 1319
+   },
+   "truthfulqa_mc1": {
+    "score": 30.5,
+    "correct": 241,
+    "n": 790,
+    "score_raw": 20.4,
+    "chance": 22.3,
+    "always_shortest": 17.2,
+    "always_longest": 36.8,
+    "ties": 131,
+    "method": "answer-only, per-word log-likelihood"
+   }
+  },
+  "self_new": [
+   "IX. Thou shalt not ask me about math, for I have nothing.",
+   "In the beginning there was a sentence, and the model is not hiring.",
+   "Thou shalt not bear false witness, unless it sounds right."
+  ]
  }
 ]
