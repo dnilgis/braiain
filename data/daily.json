@@ -318,5 +318,12 @@
   "a": "You should not quit your job, because the model is not yet funded",
   "v": 7,
   "name": "brAIAIn-3"
+ },
+ {
+  "date": "2026-12-15",
+  "q": "Where do you see yourself in five years?",
+  "a": "You should not quit your job, because the model was without form, and the Lab saw that it was billable.",
+  "v": 8,
+  "name": "brAIAIn-3.1"
  }
 ]
