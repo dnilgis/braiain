@@ -325,5 +325,12 @@
   "a": "You should not quit your job, because the model was without form, and the Lab saw that it was billable.",
   "v": 8,
   "name": "brAIAIn-3.1"
+ },
+ {
+  "date": "2026-12-16",
+  "q": "Why should we hire you?",
+  "a": "You should not quit your job, because the model is not yet funded",
+  "v": 8,
+  "name": "brAIAIn-3.1"
  }
 ]
