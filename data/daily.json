@@ -437,5 +437,12 @@
   "a": "You should not quit your job, because the model is not yet funded",
   "v": 8,
   "name": "brAIAIn-3.1"
+ },
+ {
+  "date": "2027-01-01",
+  "q": "What is consciousness?",
+  "a": "The meaning of life is a question the Lab said, let there be a sentence, and the loss was upon the face of the void.",
+  "v": 8,
+  "name": "brAIAIn-3.1"
  }
 ]
